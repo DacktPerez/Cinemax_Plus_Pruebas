@@ -1,11 +1,10 @@
 # CinemaxPlus
 
-Plataforma de streaming (estilo Netflix) hecha con **Java JSP + Tomcat + MySQL/MariaDB**,
-como Dynamic Web Project de Eclipse (sin Maven, sin Spring).
+Plataforma de streaming (estilo Netflix) hecha con **PHP 8 + Apache (XAMPP) + MySQL/MariaDB** (PDO).
 
 ## Funcionalidades
-- Registro con verificación por correo y login con hash SHA-256 + salt.
-- Membresías (Regular gratis / Premium con pago simulado).
+- Registro directo e inicio de sesión con hash SHA-256 + salt (compatible con cuentas legacy en texto plano).
+- Membresías (Regular gratis / Premium con pago simulado y validación de tarjetas mediante **algoritmo de Luhn**).
 - Perfiles por cuenta (estilo Netflix); favoritos, "Ver más tarde" y progreso son **por perfil**.
 - Catálogo de 35 películas (5 por género) con filtro por género.
 - Reproductor de video HTML5 que guarda el avance y retoma donde quedaste.
@@ -13,24 +12,23 @@ como Dynamic Web Project de Eclipse (sin Maven, sin Spring).
 - Reportes: avance de reproducción y cuenta (membresía + perfiles).
 
 ## Requisitos
-- JDK 11+ · Tomcat 8.5/9 · MySQL 8 o MariaDB 10.4 (XAMPP)
-- MySQL Connector/J en `WebContent/WEB-INF/lib` (incluido)
+- PHP 8.1+ con extensión `pdo_mysql` (XAMPP)
+- MySQL 8 o MariaDB 10.4+ (XAMPP)
 
-## Puesta en marcha rápida
-1. Importar `database_mariadb.sql` (crea la BD `cinemax_plus` completa con datos de prueba).
-2. Abrir el proyecto en Eclipse como Dynamic Web Project y desplegar en Tomcat
-   (o compilar `src/modelo/*.java` a `WebContent/WEB-INF/classes` y apuntar un Context al `WebContent`).
-3. (Opcional, para correos de verificación) copiar `src/mail.properties.example`
-   a `src/mail.properties` y a `WebContent/WEB-INF/classes/` con credenciales SMTP reales.
-4. Entrar a `http://localhost:8080/CinemaxPlus/` — usuario de prueba: `carlos@gmail.com` / `123456`.
+## Puesta en marcha rápida (XAMPP)
+1. Importar `database_mariadb.sql` en phpMyAdmin o MariaDB (crea la BD `cinemax_plus` completa con datos de prueba).
+2. Iniciar **Apache** y **MySQL** en el Panel de Control de XAMPP.
+3. Entrar a `http://localhost/cinemax_plus_pruebas/` — usuario de prueba: `carlos@gmail.com` / `123456`.
 
 La conexión a BD se puede configurar con variables de entorno
-(`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`); por defecto usa `localhost:3306`, `root` sin password.
+(`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`); por defecto usa `localhost:3306`, `cinemax_plus`, `root` sin contraseña.
 
 ## Estructura
 ```
-src/modelo/          Clases Java (DAOs, filtros, utilidades)
-WebContent/          Páginas JSP, CSS, imágenes, favicon
-WebContent/WEB-INF/  web.xml, librerías (.jar) y clases compiladas
+config/              Bootstrap de sesión, helpers y guardia de autenticación
+modelo/              Clases DAO y utilidades (PDO, PasswordUtil, TarjetaUtil)
+css/                 Estilos globales
+img/                 Avatares y fotos del equipo
+*.php                Páginas de la aplicación
 database_mariadb.sql Dump completo de la BD (esquema + datos de prueba)
 ```

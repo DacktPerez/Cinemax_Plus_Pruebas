@@ -38,7 +38,7 @@ CREATE TABLE `cliente` (
   `contrasena` varchar(255) NOT NULL,
   `nombre` varchar(100) NOT NULL,
   `fecha_registro` timestamp NULL DEFAULT current_timestamp(),
-  `verificado` tinyint(1) NOT NULL DEFAULT 0,
+  `verificado` tinyint(1) NOT NULL DEFAULT 1,
   `token_verificacion` varchar(255) DEFAULT NULL,
   `password_salt` varchar(64) DEFAULT NULL,
   PRIMARY KEY (`id`),
