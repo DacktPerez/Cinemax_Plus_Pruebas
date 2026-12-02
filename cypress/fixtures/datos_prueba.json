@@ -1,0 +1,25 @@
+{
+  "usuario": {
+    "email": "carlos@gmail.com",
+    "pass": "123456"
+  },
+  "tarjetaValida": {
+    "numero": "4111111111111111",
+    "titular": "Carlos Contreras",
+    "expiracion": "12/28",
+    "cvv": "123"
+  },
+  "tarjetaInvalidaLuhn": {
+    "numero": "4111111111111112",
+    "titular": "Carlos Contreras",
+    "expiracion": "12/28",
+    "cvv": "123"
+  },
+  "tarjetaVencida": {
+    "numero": "4111111111111111",
+    "titular": "Carlos Contreras",
+    "expiracion": "01/20",
+    "cvv": "123"
+  },
+  "peliculaIdValido": 1
+}
